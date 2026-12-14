@@ -12,9 +12,18 @@
       ],
       "category": "Compute",
       "source": "https://github.com/Azure/Enterprise-Scale/",
-      "version": "1.1.0"
+      "version": "1.2.0"
     },
     "parameters": {
+      "autoHotPatch": {
+        "allowedValues": [
+          "Audit",
+          "Disabled",
+          "Deny"
+        ],
+        "defaultValue": "Deny",
+        "type": "string"
+      },
       "diskDoubleEncryption": {
         "allowedValues": [
           "Audit",
@@ -34,9 +43,18 @@
         "type": "string"
       }
     },
-    "policyType": "Custom",
-    "policyDefinitionGroups": null,
     "policyDefinitions": [
+      {
+        "parameters": {
+          "effect": {
+            "value": "[parameters('autoHotPatch')]"
+          }
+        },
+        "groupNames": [],
+        "policyDefinitionReferenceId": "Deny-Windows-Vm-HotPatch",
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/6d02d2f7-e38b-4bdc-96f3-adc0a8726abc",
+        "definitionVersion": "1.*.*"
+      },
       {
         "parameters": {
           "effect": {
@@ -45,7 +63,8 @@
         },
         "groupNames": [],
         "policyDefinitionReferenceId": "Deny-VmAndVmss-Encryption-Host",
-        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/fc4d8e41-e223-45ea-9bf5-eada37891d87"
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/fc4d8e41-e223-45ea-9bf5-eada37891d87",
+        "definitionVersion": "1.*.*"
       },
       {
         "parameters": {
@@ -55,8 +74,11 @@
         },
         "groupNames": [],
         "policyDefinitionReferenceId": "Deny-Disk-Double-Encryption",
-        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/ca91455f-eace-4f96-be59-e6e2c35b4816"
+        "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/ca91455f-eace-4f96-be59-e6e2c35b4816",
+        "definitionVersion": "1.*.*"
       }
-    ]
+    ],
+    "policyType": "Custom",
+    "policyDefinitionGroups": null
   }
 }
