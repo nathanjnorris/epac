@@ -2,8 +2,8 @@
   "$schema": "https://raw.githubusercontent.com/Azure/enterprise-azure-policy-as-code/main/Schemas/policy-set-definition-schema.json",
   "name": "Alerting-HybridVM",
   "properties": {
-    "description": "This initiative deploys Azure Monitor Baseline Alerts (AMBA-ALZ) to monitor Azure Arc-enabled Servers.",
-    "displayName": "Deploy Azure Monitor Baseline Alerts (AMBA-ALZ) for Hybrid Virtual Machines",
+    "description": "This initiative deploys Azure Monitor Baseline Alerts (AMBA-ALZ) to monitor Azure Arc-enabled servers.",
+    "displayName": "Deploy Azure Monitor Baseline Alerts (AMBA-ALZ) for Arc-enabled servers",
     "metadata": {
       "_deployed_by_amba": true,
       "alzCloudEnvironments": [
@@ -11,7 +11,7 @@
       ],
       "category": "Monitoring",
       "source": "https://github.com/Azure/azure-monitor-baseline-alerts/",
-      "version": "1.2.1"
+      "version": "1.5.0"
     },
     "parameters": {
       "ALZManagementSubscriptionId": {
@@ -60,7 +60,7 @@
       },
       "ALZMonitorResourceGroupTags": {
         "defaultValue": {
-          "_deployed_by_alz_monitor": true
+          "_deployed_by_amba": true
         },
         "metadata": {
           "description": "Tags for the resource group where the ALZ Monitor resources will be deployed",
@@ -69,7 +69,7 @@
         "type": "Object"
       },
       "ALZUserAssignedManagedIdentityName": {
-        "defaultValue": "id-AMBA-ARG-Reader-001",
+        "defaultValue": "id-amba-prod-001",
         "metadata": {
           "description": "The name of the user assigned managed identity to be created for monitoring purpose.",
           "displayName": "Name of the user assigned managed identity to be created."
@@ -133,7 +133,6 @@
       },
       "HybridVMDataDiskReadLatencyEvaluationFrequency": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
@@ -206,14 +205,13 @@
       },
       "HybridVMDataDiskReadLatencyWindowSize": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
           "PT1H",
           "PT6H",
           "PT12H",
-          "P1D"
+          "PT24H"
         ],
         "defaultValue": "PT15M",
         "metadata": {
@@ -279,7 +277,6 @@
       },
       "HybridVMDataDiskSpaceEvaluationFrequency": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
@@ -352,14 +349,13 @@
       },
       "HybridVMDataDiskSpaceWindowSize": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
           "PT1H",
           "PT6H",
           "PT12H",
-          "P1D"
+          "PT24H"
         ],
         "defaultValue": "PT15M",
         "metadata": {
@@ -425,7 +421,6 @@
       },
       "HybridVMDataDiskWriteLatencyEvaluationFrequency": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
@@ -498,14 +493,13 @@
       },
       "HybridVMDataDiskWriteLatencyWindowSize": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
           "PT1H",
           "PT6H",
           "PT12H",
-          "P1D"
+          "PT24H"
         ],
         "defaultValue": "PT15M",
         "metadata": {
@@ -714,7 +708,6 @@
       },
       "HybridVMHeartBeatRGEvaluationFrequency": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
@@ -779,16 +772,15 @@
       },
       "HybridVMHeartBeatRGWindowSize": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
           "PT1H",
           "PT6H",
           "PT12H",
-          "P1D"
+          "PT24H"
         ],
-        "defaultValue": "PT15M",
+        "defaultValue": "PT6H",
         "metadata": {
           "description": "Window size for the alert",
           "displayName": "Hybrid VM Heart Beat RG Window Size"
@@ -852,7 +844,6 @@
       },
       "HybridVMNetworkInEvaluationFrequency": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
@@ -925,14 +916,13 @@
       },
       "HybridVMNetworkInWindowSize": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
           "PT1H",
           "PT6H",
           "PT12H",
-          "P1D"
+          "PT24H"
         ],
         "defaultValue": "PT15M",
         "metadata": {
@@ -998,7 +988,6 @@
       },
       "HybridVMNetworkOutEvaluationFrequency": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
@@ -1071,14 +1060,13 @@
       },
       "HybridVMNetworkOutWindowSize": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
           "PT1H",
           "PT6H",
           "PT12H",
-          "P1D"
+          "PT24H"
         ],
         "defaultValue": "PT15M",
         "metadata": {
@@ -1144,7 +1132,6 @@
       },
       "HybridVMOSDiskReadLatencyEvaluationFrequency": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
@@ -1217,14 +1204,13 @@
       },
       "HybridVMOSDiskReadLatencyWindowSize": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
           "PT1H",
           "PT6H",
           "PT12H",
-          "P1D"
+          "PT24H"
         ],
         "defaultValue": "PT15M",
         "metadata": {
@@ -1290,7 +1276,6 @@
       },
       "HybridVMOSDiskSpaceEvaluationFrequency": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
@@ -1363,14 +1348,13 @@
       },
       "HybridVMOSDiskSpaceWindowSize": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
           "PT1H",
           "PT6H",
           "PT12H",
-          "P1D"
+          "PT24H"
         ],
         "defaultValue": "PT15M",
         "metadata": {
@@ -1436,7 +1420,6 @@
       },
       "HybridVMOSDiskWriteLatencyEvaluationFrequency": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
@@ -1489,7 +1472,7 @@
         "type": "string"
       },
       "HybridVMOSDiskWriteLatencyThreshold": {
-        "defaultValue": "50",
+        "defaultValue": "30",
         "metadata": {
           "description": "Threshold for the alert",
           "displayName": "Hybrid VM OS Disk Write Latency Threshold"
@@ -1509,14 +1492,13 @@
       },
       "HybridVMOSDiskWriteLatencyWindowSize": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
           "PT1H",
           "PT6H",
           "PT12H",
-          "P1D"
+          "PT24H"
         ],
         "defaultValue": "PT15M",
         "metadata": {
@@ -1582,7 +1564,6 @@
       },
       "HybridVMPercentCPUEvaluationFrequency": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
@@ -1647,14 +1628,13 @@
       },
       "HybridVMPercentCPUWindowSize": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
           "PT1H",
           "PT6H",
           "PT12H",
-          "P1D"
+          "PT24H"
         ],
         "defaultValue": "PT15M",
         "metadata": {
@@ -1720,7 +1700,6 @@
       },
       "HybridVMPercentMemoryEvaluationFrequency": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
@@ -1785,14 +1764,13 @@
       },
       "HybridVMPercentMemoryWindowSize": {
         "allowedValues": [
-          "PT1M",
           "PT5M",
           "PT15M",
           "PT30M",
           "PT1H",
           "PT6H",
           "PT12H",
-          "P1D"
+          "PT24H"
         ],
         "defaultValue": "PT15M",
         "metadata": {
@@ -1810,8 +1788,6 @@
         "type": "string"
       }
     },
-    "policyType": "Custom",
-    "policyDefinitionGroups": null,
     "policyDefinitions": [
       {
         "parameters": {
@@ -2602,6 +2578,8 @@
         "policyDefinitionReferenceId": "ALZ_HybridVMDisconnected",
         "policyDefinitionName": "Deploy_Hybrid_VM_Disconnected_Alert"
       }
-    ]
+    ],
+    "policyType": "Custom",
+    "policyDefinitionGroups": null
   }
 }
